@@ -1,0 +1,6 @@
+{
+  "name": "Roubuddy",
+  "description": "A bright, focus-first routine manager, calendar performance tracker, mindful meditation sanctuary with Haritha, and gentle wellness companion powered by Iaspfty in 36+ languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
