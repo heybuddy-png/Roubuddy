@@ -30,6 +30,18 @@
   --accent-soft: #e6f4f1;
 }
 
+.mode-yobuddy {
+  --canvas: #fcfaf5;
+  --surface: #ffffff;
+  --surface-muted: #f5efe3;
+  --ink: #241d11;
+  --ink-muted: #6b5e47;
+  --line: #e7dcc8;
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-soft: #fef3c7;
+}
+
 html,
 body {
   background-color: var(--canvas);

@@ -51,6 +51,10 @@ export const LANGUAGES: LanguageOption[] = [
 export interface UiStrings {
   navRoutine: string;
   navCalendar: string;
+  navActivity: string;
+  navYoga: string;
+  navHydration: string;
+  navDiet: string;
   navMeditation: string;
   navWellness: string;
   addTask: string;
@@ -58,6 +62,14 @@ export interface UiStrings {
   routineSubtitle: string;
   calendarTitle: string;
   calendarSubtitle: string;
+  activityTitle: string;
+  activitySubtitle: string;
+  yogaTitle: string;
+  yogaSubtitle: string;
+  hydrationTitle: string;
+  hydrationSubtitle: string;
+  dietTitle: string;
+  dietSubtitle: string;
   meditationTitle: string;
   meditationSubtitle: string;
   wellnessTitle: string;
@@ -70,6 +82,7 @@ export interface UiStrings {
   followUpLabel: string;
   askPlaceholderIaspfty: string;
   askPlaceholderHaritha: string;
+  askPlaceholderYobuddy: string;
   send: string;
   languageLabel: string;
   streakLabel: string;
@@ -80,13 +93,25 @@ export interface UiStrings {
 const DEFAULT_STRINGS: UiStrings = {
   navRoutine: 'Routine',
   navCalendar: 'Calendar',
-  navMeditation: 'Meditation',
+  navActivity: 'Sports',
+  navYoga: 'Yoga',
+  navHydration: 'Hydrate & Sit',
+  navDiet: 'Diet',
+  navMeditation: 'Meditate',
   navWellness: 'Wellness',
   addTask: 'Add task',
   todayFocus: "Today's focus routine",
   routineSubtitle: 'Keep tasks in your exact order, set reminders, and build bright daily momentum.',
   calendarTitle: 'Calendar performance',
   calendarSubtitle: 'Daily, weekly, and monthly consistency with supportive streak tracking.',
+  activityTitle: 'Walking, sports & outdoor maps',
+  activitySubtitle: 'Track steps, GPS routes, calories, sports sessions, and your walking playlist.',
+  yogaTitle: 'Guided yoga with Yobuddy',
+  yogaSubtitle: 'Steady posture, mindful breath, and gentle flows tailored to how your body feels today.',
+  hydrationTitle: 'Hydration & sitting alerts',
+  hydrationSubtitle: 'Sip water on schedule and take refreshing stand-up stretch breaks all day.',
+  dietTitle: 'Balanced diet & regulations',
+  dietSubtitle: 'Track meals, gentle macro balance, and everyday nutrition rules — no crash dieting.',
   meditationTitle: 'Calm space with Haritha',
   meditationSubtitle: 'Slow breathing, gentle grounding, and quiet clarity whenever you need a reset.',
   wellnessTitle: 'Gentle weight & wellness tracker',
@@ -99,6 +124,7 @@ const DEFAULT_STRINGS: UiStrings = {
   followUpLabel: 'Follow-up question',
   askPlaceholderIaspfty: 'Ask Iaspfty to add a task, reorder, or set a reminder…',
   askPlaceholderHaritha: 'Share how you feel or ask Haritha for calm guidance…',
+  askPlaceholderYobuddy: 'Ask Yobuddy for a pose cue, stretch, or gentle yoga flow…',
   send: 'Send',
   languageLabel: 'Language',
   streakLabel: 'Day streak',
@@ -111,6 +137,10 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
   hi: {
     navRoutine: 'दिनचर्या',
     navCalendar: 'कैलेंडर',
+    navActivity: 'खेल और वॉक',
+    navYoga: 'योग',
+    navHydration: 'पानी और ब्रेक',
+    navDiet: 'आहार',
     navMeditation: 'ध्यान',
     navWellness: 'स्वास्थ्य',
     addTask: 'कार्य जोड़ें',
@@ -118,6 +148,14 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
     routineSubtitle: 'कार्यों को अपने पसंदीदा क्रम में रखें, रिमाइंडर सेट करें और आगे बढ़ें।',
     calendarTitle: 'कैलेंडर प्रदर्शन',
     calendarSubtitle: 'दैनिक, साप्ताहिक और मासिक निरंतरता और आपकी स्ट्रीक।',
+    activityTitle: 'पैदल चलना, खेल और मैप',
+    activitySubtitle: 'कदम, जीपीएस रूट, कैलोरी, खेल सत्र और अपने वॉकिंग गाने ट्रैक करें।',
+    yogaTitle: 'योबडी के साथ योग',
+    yogaSubtitle: 'संतुलित आसन, शांत श्वास और सहज योग अभ्यास।',
+    hydrationTitle: 'पानी और सिटिंग अलर्ट',
+    hydrationSubtitle: 'समय पर पानी पिएं और बैठने के बीच स्ट्रेच ब्रेक लें।',
+    dietTitle: 'संतुलित आहार और नियम',
+    dietSubtitle: 'भोजन, कैलोरी और सुरक्षित दैनिक आहार नियम ट्रैक करें।',
     meditationTitle: 'हरिता के साथ शांत ध्यान',
     meditationSubtitle: 'धीमी श्वास, ग्राउंडिंग और मानसिक शांति के लिए एक शांत कोना।',
     wellnessTitle: 'वज़न और स्वास्थ्य ट्रैकर',
@@ -130,6 +168,7 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
     followUpLabel: 'अगला प्रश्न',
     askPlaceholderIaspfty: 'इस्पफ्टी से कार्य जोड़ने या रिमाइंडर के लिए कहें…',
     askPlaceholderHaritha: 'हरिता से शांत श्वास या ध्यान के बारे में पूछें…',
+    askPlaceholderYobuddy: 'योबडी से आसन या हल्के योग प्रवाह के बारे में पूछें…',
     send: 'भेजें',
     languageLabel: 'भाषा',
     streakLabel: 'लगातार दिन',
@@ -139,6 +178,10 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
   mr: {
     navRoutine: 'दिनक्रम',
     navCalendar: 'कॅलेंडर',
+    navActivity: 'खेळ व चालणे',
+    navYoga: 'योग',
+    navHydration: 'पाणी व ब्रेक',
+    navDiet: 'आहार',
     navMeditation: 'ध्यान',
     navWellness: 'आरोग्य',
     addTask: 'काम जोडा',
@@ -146,6 +189,14 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
     routineSubtitle: 'कामे तुमच्या पसंतीच्या क्रमात ठेवा, रिमाइंडर लावा आणि गती वाढवा.',
     calendarTitle: 'कॅलेंडर कामगिरी',
     calendarSubtitle: 'दैनंदिन, साप्ताहिक आणि मासिक सातत्य आणि तुमची स्ट्रीक.',
+    activityTitle: 'चालणे, खेळ आणि नकाशा',
+    activitySubtitle: 'पावले, अंतर, कॅलरी, खेळ आणि तुमची वॉकिंग गाणी ट्रॅक करा.',
+    yogaTitle: 'योबडीसोबत योग',
+    yogaSubtitle: 'संतुलित आसने, संथ श्वास आणि सोपा योग सराव.',
+    hydrationTitle: 'पाणी व बसण्याचा अलर्ट',
+    hydrationSubtitle: 'वेळेवर पाणी प्या आणि कामादरम्यान उभे राहून स्ट्रेच करा.',
+    dietTitle: 'संतुलित आहार आणि नियम',
+    dietSubtitle: 'जेवण, पोषण आणि दैनंदिन आहार नियम पाळा.',
     meditationTitle: 'हरितासोबत शांत ध्यान',
     meditationSubtitle: 'संथ श्वास, ग्राउंडिंग आणि मनःशांतीसाठी एक शांत जागा.',
     wellnessTitle: 'वजन आणि आरोग्य ट्रॅकर',
@@ -158,6 +209,7 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
     followUpLabel: 'पुढचा प्रश्न',
     askPlaceholderIaspfty: 'इस्पफ्टीला काम जोडायला किंवा रिमाइंडर लावायला सांगा…',
     askPlaceholderHaritha: 'हरितासोबत शांत श्वास किंवा ध्यान सुरू करा…',
+    askPlaceholderYobuddy: 'योबडीला आसन किंवा सोप्या योग फ्लोबद्दल विचारा…',
     send: 'पाठवा',
     languageLabel: 'भाषा',
     streakLabel: 'सलग दिवस',
@@ -167,6 +219,10 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
   te: {
     navRoutine: 'దినచర్య',
     navCalendar: 'క్యాలెండర్',
+    navActivity: 'క్రీడలు & నడక',
+    navYoga: 'యోగా',
+    navHydration: 'నీరు & విరామం',
+    navDiet: 'ఆహారం',
     navMeditation: 'ధ్యానం',
     navWellness: 'ఆరోగ్యం',
     addTask: 'పని చేర్చు',
@@ -174,6 +230,14 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
     routineSubtitle: 'పనులను మీ క్రమంలో ఉంచుకోండి, రిమైండర్లు సెట్ చేసి ముందుకు సాగండి.',
     calendarTitle: 'క్యాలెండర్ పురోగతి',
     calendarSubtitle: 'రోజువారీ, వారపు మరియు నెలవారీ నిలకడను గమనించండి.',
+    activityTitle: 'నడక, క్రీడలు & మ్యాప్',
+    activitySubtitle: 'అడుగులు, దూరం, క్యాలరీలు, క్రీడలు మరియు మీ నడక పాటలను ట్రాక్ చేయండి.',
+    yogaTitle: 'యోబడీతో యోగా',
+    yogaSubtitle: 'స్థిరమైన భంగిమ, ప్రశాంత శ్వాస మరియు సున్నితమైన యోగా అభ్యాసం.',
+    hydrationTitle: 'నీరు & కూర్చునే అలర్ట్‌లు',
+    hydrationSubtitle: 'సమయానికి నీరు త్రాగండి మరియు కూర్చున్న మధ్యలో విరామం తీసుకోండి.',
+    dietTitle: 'సమతుల్య ఆహారం & నియమాలు',
+    dietSubtitle: 'భోజనం, క్యాలరీలు మరియు సురక్షిత ఆహార నియమాలను ట్రాక్ చేయండి.',
     meditationTitle: 'హరితతో ప్రశాంత ధ్యానం',
     meditationSubtitle: 'నిదానమైన శ్వాస, గ్రౌండింగ్ మరియు మనశ్శాంతి కోసం ప్రశాంత స్థలం.',
     wellnessTitle: 'బరువు మరియు ఆరోగ్య ట్రాకర్',
@@ -186,6 +250,7 @@ const LOCALIZED_STRINGS: Record<string, Partial<UiStrings>> = {
     followUpLabel: 'తదుపరి ప్రశ్న',
     askPlaceholderIaspfty: 'ఇస్పఫ్టీని పని చేర్చమని లేదా రిమైండర్ పెట్టమని అడగండి…',
     askPlaceholderHaritha: 'హరితతో ప్రశాంత శ్వాస లేదా ధ్యానం అడగండి…',
+    askPlaceholderYobuddy: 'యోబడీని ఆసనాలు లేదా యోగా ఫ్లో గురించి అడగండి…',
     send: 'పంపు',
     languageLabel: 'భాష',
     streakLabel: 'వరుస రోజులు',

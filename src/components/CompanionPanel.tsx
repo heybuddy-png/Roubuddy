@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Send, Loader2, X, Sun, Leaf } from 'lucide-react';
+import { Send, Loader2, X, Sun, Leaf, Heart, WifiOff } from 'lucide-react';
 import type { ChatMessage, PersonaId } from '../types';
 import type { LanguageOption } from '../types';
 import type { UiStrings } from '../data/languages';
+import {
+  HOOPONOPONO_CREDIT,
+  HOOPONOPONO_MESSAGE,
+  HOOPONOPONO_NOTE,
+} from '../lib/hooponopono';
 
 interface CompanionPanelProps {
   activePersona: PersonaId;
@@ -10,6 +15,8 @@ interface CompanionPanelProps {
   loading: boolean;
   language: LanguageOption;
   ui: UiStrings;
+  isOnline?: boolean;
+  hooponoponoPulse?: number;
   onSwitchPersona: (persona: PersonaId) => void;
   onSendMessage: (text: string) => void;
   onCloseMobile?: () => void;
@@ -29,13 +36,25 @@ export function CompanionPanel({
   loading,
   language,
   ui,
+  isOnline = true,
+  hooponoponoPulse = 0,
   onSwitchPersona,
   onSendMessage,
   onCloseMobile,
 }: CompanionPanelProps) {
   const [draft, setDraft] = useState('');
   const [avatarErr, setAvatarErr] = useState<Record<string, boolean>>({});
+  const [showHooponopono, setShowHooponopono] = useState(true);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (hooponoponoPulse > 0) {
+      setShowHooponopono(true);
+      if (scrollRef.current) {
+        scrollRef.current.scrollTop = 0;
+      }
+    }
+  }, [hooponoponoPulse]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -58,13 +77,33 @@ export function CompanionPanel({
           'I feel a bit tense, help me ground.',
           'Switch back to routine.',
         ]
+      : activePersona === 'yobuddy'
+      ? [
+          'Suggest a 5-minute morning stretch.',
+          'How do I align my shoulders in Child’s Pose?',
+          'Switch back to routine.',
+        ]
       : [
           'Add task: evening reading, second, 8:00 PM',
-          'How is my streak looking?',
-          'Switch to meditation.',
+          'Log 2 cups of water',
+          'Switch to yoga with Yobuddy.',
         ];
 
   const isHaritha = activePersona === 'haritha';
+  const isYobuddy = activePersona === 'yobuddy';
+
+  const avatarSrc = isHaritha
+    ? '/src/assets/images/haritha_avatar_1798381124310.jpg'
+    : isYobuddy
+    ? '/src/assets/images/yobuddy_avatar_1798828369515.jpg'
+    : '/src/assets/images/iaspfty_avatar_1798381122053.jpg';
+
+  const personaName = isHaritha ? 'Haritha' : isYobuddy ? 'Yobuddy' : 'Iaspfty';
+  const personaRole = isHaritha
+    ? 'Calm meditation guide'
+    : isYobuddy
+    ? 'Mindful yoga coach'
+    : 'Energetic routine buddy';
 
   return (
     <aside
@@ -78,12 +117,8 @@ export function CompanionPanel({
             <div className="h-10 w-10 rounded-full overflow-hidden border border-[var(--line)] bg-[var(--surface-muted)] shrink-0">
               {!avatarErr[activePersona] ? (
                 <img
-                  src={
-                    isHaritha
-                      ? '/src/assets/images/haritha_avatar_1798381124310.jpg'
-                      : '/src/assets/images/iaspfty_avatar_1798381122053.jpg'
-                  }
-                  alt={isHaritha ? 'Haritha meditation companion emblem' : 'Iaspfty focus companion emblem'}
+                  src={avatarSrc}
+                  alt={`${personaName} companion emblem`}
                   referrerPolicy="no-referrer"
                   onError={() =>
                     setAvatarErr((prev) => ({ ...prev, [activePersona]: true }))
@@ -98,10 +133,10 @@ export function CompanionPanel({
             </div>
             <div className="min-w-0">
               <div className="font-display text-base font-semibold text-[var(--ink)] truncate">
-                {isHaritha ? 'Haritha' : 'Iaspfty'}
+                {personaName}
               </div>
               <div className="text-xs text-[var(--ink-muted)] truncate">
-                {isHaritha ? 'Calm meditation guide' : 'Energetic routine buddy'} · {language.native}
+                {personaRole} · {language.native}
               </div>
             </div>
           </div>
@@ -121,20 +156,33 @@ export function CompanionPanel({
         <div
           role="tablist"
           aria-label="Select AI companion"
-          className="grid grid-cols-2 gap-1 rounded-lg bg-[var(--surface-muted)] p-1"
+          className="grid grid-cols-3 gap-1 rounded-lg bg-[var(--surface-muted)] p-1"
         >
           <button
             role="tab"
-            aria-selected={!isHaritha}
+            aria-selected={activePersona === 'iaspfty'}
             type="button"
             onClick={() => onSwitchPersona('iaspfty')}
             className={`rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-              !isHaritha
+              activePersona === 'iaspfty'
                 ? 'bg-white text-[#131b2e] shadow-sm'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
             }`}
           >
-            Iaspfty · Focus
+            Iaspfty
+          </button>
+          <button
+            role="tab"
+            aria-selected={isYobuddy}
+            type="button"
+            onClick={() => onSwitchPersona('yobuddy')}
+            className={`rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              isYobuddy
+                ? 'bg-white text-[#b45309] shadow-sm'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            Yobuddy
           </button>
           <button
             role="tab"
@@ -147,7 +195,7 @@ export function CompanionPanel({
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
             }`}
           >
-            Haritha · Calm
+            Haritha
           </button>
         </div>
       </div>
@@ -157,6 +205,36 @@ export function CompanionPanel({
         ref={scrollRef}
         className="flex-1 overflow-y-auto px-5 py-5 space-y-5 bg-[var(--canvas)]"
       >
+        {showHooponopono && (
+          <div
+            key={hooponoponoPulse}
+            role="status"
+            className="rounded-xl border border-[var(--line)] bg-[var(--accent-soft)]/75 p-4 space-y-1.5 relative"
+          >
+            <button
+              type="button"
+              onClick={() => setShowHooponopono(false)}
+              aria-label="Hide Hoʻoponopono affirmation"
+              className="absolute right-2.5 top-2.5 rounded-md p-1 text-[var(--ink-muted)] hover:bg-white/70 hover:text-[var(--ink)] cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--accent)] pr-6">
+              <Heart className="w-3.5 h-3.5 shrink-0" />
+              <span>{personaName} · Mental Wellness Check-in</span>
+            </div>
+            <p className="font-display text-sm font-semibold leading-snug text-[var(--ink)] pr-4">
+              {HOOPONOPONO_MESSAGE}
+            </p>
+            <p className="text-xs font-medium text-[var(--accent)]">
+              {HOOPONOPONO_CREDIT}
+            </p>
+            <p className="text-[11px] text-[var(--ink-muted)] leading-relaxed">
+              {HOOPONOPONO_NOTE}
+            </p>
+          </div>
+        )}
+
         {messages.map((msg) => {
           if (msg.role === 'user') {
             return (
@@ -169,6 +247,7 @@ export function CompanionPanel({
           }
 
           const msgIsHaritha = msg.persona === 'haritha';
+          const msgIsYobuddy = msg.persona === 'yobuddy';
           if (msg.isError) {
             return (
               <div
@@ -186,8 +265,16 @@ export function CompanionPanel({
               className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-3"
             >
               <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-                <span className={`font-semibold ${msgIsHaritha ? 'text-[#0f766e]' : 'text-[#2563eb]'}`}>
-                  {msgIsHaritha ? 'Haritha' : 'Iaspfty'}
+                <span
+                  className={`font-semibold ${
+                    msgIsHaritha
+                      ? 'text-[#0f766e]'
+                      : msgIsYobuddy
+                      ? 'text-[#b45309]'
+                      : 'text-[#2563eb]'
+                  }`}
+                >
+                  {msgIsHaritha ? 'Haritha' : msgIsYobuddy ? 'Yobuddy' : 'Iaspfty'}
                 </span>
                 {msg.actionNotice && (
                   <span className="text-[11px] font-medium text-[#0f766e]">
@@ -266,13 +353,25 @@ export function CompanionPanel({
         {loading && (
           <div className="flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--ink-muted)]">
             <Loader2 className="w-4 h-4 animate-spin text-[var(--accent)]" />
-            <span>{isHaritha ? 'Haritha is breathing with you…' : 'Iaspfty is thinking…'}</span>
+            <span>
+              {isHaritha
+                ? 'Haritha is breathing with you…'
+                : isYobuddy
+                ? 'Yobuddy is preparing your cue…'
+                : 'Iaspfty is thinking…'}
+            </span>
           </div>
         )}
       </div>
 
       {/* Quick Prompts & Composer */}
       <div className="border-t border-[var(--line)] bg-[var(--surface)] p-4 space-y-3 shrink-0">
+        {!isOnline && (
+          <div className="flex items-center gap-2 rounded-lg border border-[#fde68a] bg-[#fffbeb] px-3 py-1.5 text-[11px] font-medium text-[#92400e]">
+            <WifiOff className="w-3.5 h-3.5 shrink-0" />
+            <span>Offline — Hoʻoponopono is ready; live AI chat resumes online.</span>
+          </div>
+        )}
         <div className="flex flex-wrap gap-1.5">
           {quickPrompts.map((prompt) => (
             <button
@@ -292,7 +391,13 @@ export function CompanionPanel({
             type="text"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder={isHaritha ? ui.askPlaceholderHaritha : ui.askPlaceholderIaspfty}
+            placeholder={
+              isHaritha
+                ? ui.askPlaceholderHaritha
+                : isYobuddy
+                ? ui.askPlaceholderYobuddy
+                : ui.askPlaceholderIaspfty
+            }
             maxLength={2000}
             className="flex-1 min-w-0 rounded-lg border border-[var(--line)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[#8b98ae]"
           />

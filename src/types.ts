@@ -1,8 +1,106 @@
-export type PersonaId = 'iaspfty' | 'haritha';
+export type PersonaId = 'iaspfty' | 'haritha' | 'yobuddy';
 
-export type NavTab = 'routine' | 'calendar' | 'meditation' | 'wellness';
+export type NavTab =
+  | 'routine'
+  | 'calendar'
+  | 'activity'
+  | 'yoga'
+  | 'hydration'
+  | 'diet'
+  | 'meditation'
+  | 'wellness';
 
 export type WeightUnit = 'kg' | 'lb';
+
+export type DistanceUnit = 'km' | 'mi';
+
+export type DietGoalStyle = 'balanced' | 'light_trim' | 'protein_focus' | 'plant_forward';
+
+export type ActivityKind =
+  | 'walk'
+  | 'jog'
+  | 'run'
+  | 'cycle'
+  | 'yoga'
+  | 'stairs'
+  | 'badminton'
+  | 'cricket'
+  | 'football'
+  | 'basketball'
+  | 'tennis'
+  | 'swimming'
+  | 'skipping'
+  | 'strength'
+  | 'dance';
+
+export type MealKind = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+export interface ActivityLogEntry {
+  id: string;
+  date: string; // "YYYY-MM-DD"
+  kind: ActivityKind;
+  steps: number;
+  distanceKm: number;
+  caloriesBurned: number;
+  activeMinutes: number;
+  note: string;
+  createdAt: string;
+}
+
+export interface MealEntry {
+  id: string;
+  date: string; // "YYYY-MM-DD"
+  title: string;
+  mealKind: MealKind;
+  calories: number;
+  proteinG?: number;
+  carbsG?: number;
+  fatG?: number;
+  createdAt: string;
+}
+
+export interface DailyActivityRecord {
+  date: string; // "YYYY-MM-DD"
+  steps: number;
+  distanceKm: number;
+  caloriesBurned: number;
+  activeMinutes: number;
+  waterCups: number;
+}
+
+export interface ActivitySettings {
+  stepGoal: number;
+  activeCalorieGoal: number;
+  calorieIntakeGoal: number;
+  waterGoalCups: number;
+  strideCm: number;
+  distanceUnit: DistanceUnit;
+}
+
+export interface HydrationSittingSettings {
+  hydrationAlertEnabled: boolean;
+  hydrationIntervalMin: number;
+  sittingAlertEnabled: boolean;
+  sittingIntervalMin: number;
+  standBreaksGoal: number;
+  standBreaksDate: string; // "YYYY-MM-DD"
+  standBreaksCount: number;
+  browserNotificationsEnabled: boolean;
+}
+
+export interface DietRule {
+  id: string;
+  title: string;
+  note: string;
+  checkedDates: string[];
+}
+
+export interface DietSettings {
+  goalStyle: DietGoalStyle;
+  proteinGoalG: number;
+  carbsGoalG: number;
+  fatGoalG: number;
+}
 
 export interface RoutineTask {
   id: string;
@@ -47,7 +145,12 @@ export interface ChatAction {
     | 'set_reminder'
     | 'switch_mode'
     | 'log_weight'
-    | 'set_language';
+    | 'set_language'
+    | 'log_steps'
+    | 'log_meal'
+    | 'log_water'
+    | 'log_activity'
+    | 'log_stand_break';
   title?: string;
   position?: number;
   reminderTime?: string;
@@ -56,6 +159,13 @@ export interface ChatAction {
   weight?: number;
   note?: string;
   languageCode?: string;
+  steps?: number;
+  distanceKm?: number;
+  calories?: number;
+  activeMinutes?: number;
+  activityKind?: ActivityKind;
+  mealKind?: MealKind;
+  waterCups?: number;
 }
 
 export interface ChatMessage {
@@ -79,6 +189,13 @@ export interface AppState {
   habits: WellnessHabit[];
   weightUnit: WeightUnit;
   goalWeight: number | null;
+  activityHistory: Record<string, DailyActivityRecord>;
+  activityLogs: ActivityLogEntry[];
+  mealLogs: MealEntry[];
+  activitySettings: ActivitySettings;
+  hydrationSitting: HydrationSittingSettings;
+  dietRules: DietRule[];
+  dietSettings: DietSettings;
   languageCode: string;
   activePersona: PersonaId;
   soundEnabled: boolean;

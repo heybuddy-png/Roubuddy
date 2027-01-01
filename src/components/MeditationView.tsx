@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Pause, Play, RotateCcw, ArrowLeft } from 'lucide-react';
 import type { UiStrings } from '../data/languages';
 import { playCalmBowl } from '../lib/sound';
+import { AudioTrackBar } from './AudioTrackBar';
 
 interface MeditationViewProps {
   ui: UiStrings;
@@ -291,6 +292,15 @@ export function MeditationView({
           </div>
         </section>
       </div>
+
+      {/* Personal Meditation Music Player */}
+      <AudioTrackBar
+        category="meditation"
+        title="Meditation & calm music"
+        subtitle="Upload your own soothing songs or gentle sounds to loop during sessions with Haritha."
+        addButtonLabel="Add meditation song"
+        accentColor="#0f766e"
+      />
     </div>
   );
 }

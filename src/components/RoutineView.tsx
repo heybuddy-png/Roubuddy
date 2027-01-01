@@ -57,6 +57,8 @@ export function RoutineView({
   const [editingReminderId, setEditingReminderId] = useState<string | null>(null);
   const [editingReminderVal, setEditingReminderVal] = useState('');
   const [showComposer, setShowComposer] = useState(false);
+  const [quickChore, setQuickChore] = useState('');
+  const [quickReminder, setQuickReminder] = useState('');
 
   const sortedTasks = [...tasks].sort((a, b) => a.order - b.order);
   const completedCount = sortedTasks.filter((t) => t.completedDates.includes(today)).length;
@@ -351,14 +353,14 @@ export function RoutineView({
         <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-4">
           <div className="space-y-0.5">
             <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
-              Your routine order
+              Your routine & chore slots
             </h2>
             <p className="text-xs text-[var(--ink-muted)]">
-              Use the arrows or slot selector to place every task exactly where you want it.
+              Add unlimited slots in any exact order — use arrows or the slot selector to rearrange.
             </p>
           </div>
           <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
-            {completedCount}/{totalCount} done
+            {completedCount}/{totalCount} done · {totalCount} slots
           </span>
         </div>
 
@@ -522,6 +524,48 @@ export function RoutineView({
             })}
           </ul>
         )}
+
+        {/* Unlimited inline quick-add chore slot */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const cleaned = quickChore.trim();
+            if (!cleaned) return;
+            onAddTask(cleaned, sortedTasks.length + 1, quickReminder || null);
+            setQuickChore('');
+            setQuickReminder('');
+          }}
+          className="flex flex-col sm:flex-row sm:items-center gap-2.5 border-t border-[var(--line)] bg-[var(--canvas)]/60 px-6 py-3.5"
+        >
+          <span className="font-mono text-xs tabular-nums text-[var(--ink-muted)] w-6 shrink-0 hidden sm:inline">
+            {String(sortedTasks.length + 1).padStart(2, '0')}
+          </span>
+          <input
+            type="text"
+            value={quickChore}
+            onChange={(e) => setQuickChore(e.target.value)}
+            placeholder="Add another chore or task slot (no limit)…"
+            maxLength={120}
+            className="flex-1 min-w-0 rounded-lg border border-[var(--line)] bg-white px-3.5 py-2 text-sm text-[var(--ink)] placeholder:text-[#8b98ae]"
+          />
+          <div className="flex items-center gap-2 shrink-0">
+            <input
+              type="time"
+              aria-label="Optional reminder time for new slot"
+              value={quickReminder}
+              onChange={(e) => setQuickReminder(e.target.value)}
+              className="rounded-lg border border-[var(--line)] bg-white px-2.5 py-2 text-xs tabular-nums text-[var(--ink)]"
+            />
+            <button
+              type="submit"
+              disabled={!quickChore.trim()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-white hover:bg-[var(--accent-hover)] disabled:opacity-40 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add slot</span>
+            </button>
+          </div>
+        </form>
       </section>
     </div>
   );

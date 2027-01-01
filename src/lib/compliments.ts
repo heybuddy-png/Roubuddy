@@ -50,13 +50,24 @@ const WELLNESS_COMPLIMENTS = [
   "Wonderful awareness! Healthy habits grow one gentle day at a time.",
 ];
 
+const ACTIVITY_COMPLIMENTS = [
+  "Every step builds bright energy — way to keep moving today!",
+  "Awesome movement! Your body loves that fresh momentum.",
+  "Strong stride! Those active minutes really add up.",
+  "Fantastic effort! You turned today into an active win.",
+  "Look at that consistency on your feet — keep shining!",
+  "Great session! Fresh air and movement power sharper focus.",
+];
+
 export function pickUniqueCompliment(
   used: string[],
   languageCode: string,
-  kind: 'task' | 'wellness' = 'task'
+  kind: 'task' | 'wellness' | 'activity' = 'task'
 ): string {
   let pool = COMPLIMENTS_EN;
-  if (kind === 'wellness' && languageCode === 'en') {
+  if (kind === 'activity' && languageCode === 'en') {
+    pool = ACTIVITY_COMPLIMENTS;
+  } else if (kind === 'wellness' && languageCode === 'en') {
     pool = WELLNESS_COMPLIMENTS;
   } else if (languageCode === 'hi') {
     pool = COMPLIMENTS_HI;
