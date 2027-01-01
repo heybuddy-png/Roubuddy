@@ -101,7 +101,9 @@ export function OutdoorMapTracker({
   languageCode,
   onSaveOutdoorSession,
 }: OutdoorMapTrackerProps) {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const [apiKey, setApiKey] = useState<string>(
+    () => ((import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) || '').trim()
+  );
   const [mode, setMode] = useState<ActivityKind>('jog');
   const [recording, setRecording] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -113,6 +115,24 @@ export function OutdoorMapTracker({
   const [locStatus, setLocStatus] = useState<string | null>(null);
   const watchIdRef = useRef<number | null>(null);
   const prevPtRef = useRef<{ lat: number; lng: number } | null>(null);
+
+  useEffect(() => {
+    if (apiKey) return;
+    let active = true;
+    fetch('/api/maps-config')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.mapsApiKey === 'string' && data.mapsApiKey.trim()) {
+          setApiKey(data.mapsApiKey.trim());
+        }
+      })
+      .catch(() => {
+        // Ignore config lookup failure
+      });
+    return () => {
+      active = false;
+    };
+  }, [apiKey]);
 
   const stopWatch = useCallback(() => {
     if (watchIdRef.current !== null && 'geolocation' in navigator) {

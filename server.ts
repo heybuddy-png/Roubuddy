@@ -11,10 +11,30 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-});
+function getGeminiApiKey(): string | undefined {
+  const key = process.env.GEMINI_API_KEY?.trim();
+  return key && key !== 'MY_GEMINI_API_KEY' ? key : undefined;
+}
+
+function getGeminiClient(): GoogleGenAI {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is missing from Secrets.');
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  });
+}
+
+function getMapsApiKey(): string {
+  const key = (
+    process.env.VITE_GOOGLE_MAPS_API_KEY ||
+    process.env.GOOGLE_MAPS_API_KEY ||
+    ''
+  ).trim();
+  return key && key !== 'MY_GOOGLE_MAPS_API_KEY' ? key : '';
+}
 
 interface ChatHistoryItem {
   role: 'user' | 'assistant';
@@ -313,7 +333,17 @@ async function createApp() {
   });
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true });
+    res.json({
+      ok: true,
+      secrets: {
+        geminiConfigured: Boolean(getGeminiApiKey()),
+        mapsConfigured: Boolean(getMapsApiKey()),
+      },
+    });
+  });
+
+  app.get('/api/maps-config', (_req, res) => {
+    res.json({ mapsApiKey: getMapsApiKey() });
   });
 
   const ALLOWED_RECEIPT_MIMES = new Set([
@@ -377,7 +407,7 @@ async function createApp() {
   };
 
   app.post('/api/scan-receipt', express.json({ limit: '8mb' }), async (req, res) => {
-    if (!process.env.GEMINI_API_KEY) {
+    if (!getGeminiApiKey()) {
       res.status(500).json({
         error: 'The AI scanner is not configured yet. Please check Settings > Secrets.',
       });
@@ -430,6 +460,7 @@ async function createApp() {
 
     try {
       const contentType = mimeType === 'application/pdf' ? 'document' : 'image';
+      const ai = getGeminiClient();
       const interaction = await ai.interactions.create({
         model: 'gemini-3.5-flash-lite',
         input: [
@@ -538,7 +569,7 @@ async function createApp() {
   });
 
   app.post('/api/chat', async (req, res) => {
-    if (!process.env.GEMINI_API_KEY) {
+    if (!getGeminiApiKey()) {
       res.status(500).json({
         error: 'The AI service is not configured yet. Please check Settings > Secrets.',
       });
@@ -605,6 +636,7 @@ async function createApp() {
     });
 
     try {
+      const ai = getGeminiClient();
       const interaction = await ai.interactions.create({
         model: 'gemini-3.5-flash-lite',
         input: contextInput,
